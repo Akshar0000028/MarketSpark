@@ -2,7 +2,7 @@
 /**
  * @fileOverview Refines a marketing idea based on user input to tailor it for video creation.
  *
- * refineMarketingIdea - An async function to refine a marketing idea.
+ * refineMarketingIdea - An async function to refine a marketing idea into a detailed video prompt.
  * RefineMarketingIdeaInput - The input type for refineMarketingIdea.
  * RefineMarketingIdeaOutput - The output type for refineMarketingIdea.
  */
@@ -19,7 +19,7 @@ const RefineMarketingIdeaInputSchema = z.object({
 export type RefineMarketingIdeaInput = z.infer<typeof RefineMarketingIdeaInputSchema>;
 
 const RefineMarketingIdeaOutputSchema = z.object({
-  refinedIdea: z.string().describe('The refined marketing idea, ready for video creation.'),
+  refinedIdea: z.string().describe('The refined marketing idea, formatted as a detailed prompt for a video generation model.'),
 });
 export type RefineMarketingIdeaOutput = z.infer<typeof RefineMarketingIdeaOutputSchema>;
 
@@ -31,16 +31,18 @@ const refineMarketingIdeaPrompt = ai.definePrompt({
   name: 'refineMarketingIdeaPrompt',
   input: {schema: RefineMarketingIdeaInputSchema},
   output: {schema: RefineMarketingIdeaOutputSchema},
-  prompt: `You are a marketing expert tasked with refining marketing ideas for video content.
+  prompt: `You are a creative director tasked with turning a marketing concept into a detailed prompt for a video generation AI.
 
-  Based on the following information, refine the marketing idea to be more specific, actionable, and suitable for a short-form video.
+  Based on the following information, create a rich, descriptive prompt that outlines the scenes, style, and feeling of a short-form video. The prompt should be a single, concise paragraph.
 
   Initial Marketing Idea: {{{marketingIdea}}}
   Target Audience: {{{targetAudience}}}
   Brand Voice: {{{brandVoice}}}
   Additional Instructions: {{{additionalInstructions}}}
 
-  Refined Marketing Idea:`,
+  Generate a video prompt that is cinematic, visually engaging, and tailored to the brand. For example: "A cinematic, slow-motion shot of a person hiking up a mountain at sunrise, with beautiful lens flare. The mood is inspiring and adventurous. The colors are warm and vibrant."
+  
+  Refined Video Prompt:`,
 });
 
 const refineMarketingIdeaFlow = ai.defineFlow(

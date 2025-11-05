@@ -43,7 +43,7 @@ export async function refineAndCreateVideoAction(
   const refinedIdea = refinedResult.refinedIdea;
 
   const videoResult = await createShortVideoContent({
-    marketingIdea: refinedIdea,
+    videoPrompt: refinedIdea,
   });
 
   return { ...videoResult, refinedIdea };

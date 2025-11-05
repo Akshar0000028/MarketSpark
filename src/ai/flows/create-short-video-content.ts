@@ -12,7 +12,7 @@ import {z} from 'genkit';
 import {googleAI} from '@genkit-ai/google-genai';
 
 const CreateShortVideoContentInputSchema = z.object({
-  marketingIdea: z.string().describe('The marketing idea to create a video for.'),
+  videoPrompt: z.string().describe('A detailed prompt for the video generation model.'),
 });
 export type CreateShortVideoContentInput = z.infer<typeof CreateShortVideoContentInputSchema>;
 
@@ -34,7 +34,7 @@ const createShortVideoContentFlow = ai.defineFlow(
   async input => {
     let { operation } = await ai.generate({
       model: googleAI.model('veo-3.0-generate-preview'),
-      prompt: input.marketingIdea,
+      prompt: input.videoPrompt,
     });
 
     if (!operation) {
