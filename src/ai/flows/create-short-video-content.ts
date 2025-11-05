@@ -34,10 +34,7 @@ const createShortVideoContentFlow = ai.defineFlow(
   async input => {
     let { operation } = await ai.generate({
       model: googleAI.model('veo-3.0-generate-preview'),
-      prompt: input.videoPrompt,
-      config: {
-        durationSeconds: 5,
-      }
+      prompt: input.videoPrompt
     });
 
     if (!operation) {
