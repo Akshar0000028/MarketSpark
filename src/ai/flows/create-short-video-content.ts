@@ -9,7 +9,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import wav from 'wav';
+import {googleAI} from '@genkit-ai/google-genai';
 
 const CreateShortVideoContentInputSchema = z.object({
   marketingIdea: z.string().describe('The marketing idea to create a video for.'),
@@ -25,22 +25,6 @@ export async function createShortVideoContent(input: CreateShortVideoContentInpu
   return createShortVideoContentFlow(input);
 }
 
-const createShortVideoContentPrompt = ai.definePrompt({
-  name: 'createShortVideoContentPrompt',
-  input: {schema: CreateShortVideoContentInputSchema},
-  output: {schema: CreateShortVideoContentOutputSchema},
-  prompt: `Create a short, engaging video script based on the following marketing idea: {{{marketingIdea}}}. 
-
-The video should be suitable for social media and designed to capture attention quickly.
-
-Incorporate these elements:
-- Engaging visual scene.
-- Background Music.
-- Brief, impactful text overlay.
-
-Return the video data URI.`,  
-});
-
 const createShortVideoContentFlow = ai.defineFlow(
   {
     name: 'createShortVideoContentFlow',
@@ -49,7 +33,7 @@ const createShortVideoContentFlow = ai.defineFlow(
   },
   async input => {
     let { operation } = await ai.generate({
-      model: 'googleai/veo-3.0-generate-preview',
+      model: googleAI.model('veo-3.0-generate-preview'),
       prompt: input.marketingIdea,
     });
 
@@ -69,10 +53,27 @@ const createShortVideoContentFlow = ai.defineFlow(
   }
 
   const video = operation.output?.message?.content.find((p) => !!p.media);
-  if (!video) {
+  if (!video || !video.media?.url) {
     throw new Error('Failed to find the generated video');
   }
 
-  return { videoDataUri: video.media!.url };
+  // The video url is a signed GCP url, we need to fetch it and convert to a data URI
+  const fetch = (await import('node-fetch')).default;
+  const videoDownloadResponse = await fetch(
+    `${video.media!.url}&key=${process.env.GEMINI_API_KEY}`
+  );
+  if (
+    !videoDownloadResponse ||
+    videoDownloadResponse.status !== 200 ||
+    !videoDownloadResponse.body
+  ) {
+    throw new Error('Failed to fetch video');
+  }
+
+  const videoBuffer = await videoDownloadResponse.arrayBuffer();
+
+  const base64Video = Buffer.from(videoBuffer).toString('base64');
+
+  return { videoDataUri: `data:video/mp4;base64,${base64Video}` };
   }
 );

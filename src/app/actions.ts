@@ -38,13 +38,13 @@ export async function refineAndCreateVideoAction(
   if (!validation.success) {
     throw new Error(validation.error.message);
   }
-
-  // Combine instructions for the video generation prompt
-  const finalPrompt = `${validation.data.marketingIdea}. ${validation.data.additionalInstructions}`;
   
+  const refinedResult = await refineMarketingIdea(validation.data);
+  const refinedIdea = refinedResult.refinedIdea;
+
   const videoResult = await createShortVideoContent({
-    marketingIdea: finalPrompt,
+    marketingIdea: refinedIdea,
   });
 
-  return { ...videoResult, refinedIdea: finalPrompt };
+  return { ...videoResult, refinedIdea };
 }
