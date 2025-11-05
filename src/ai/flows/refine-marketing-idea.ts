@@ -8,6 +8,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {googleAI} from '@genkit-ai/google-genai';
 import {z} from 'genkit';
 
 const RefineMarketingIdeaInputSchema = z.object({
@@ -31,6 +32,7 @@ const refineMarketingIdeaPrompt = ai.definePrompt({
   name: 'refineMarketingIdeaPrompt',
   input: {schema: RefineMarketingIdeaInputSchema},
   output: {schema: RefineMarketingIdeaOutputSchema},
+  model: googleAI.model('gemini-2.5-pro'),
   prompt: `You are a creative director tasked with turning a marketing concept into a detailed prompt for a video generation AI.
 
   Based on the following information, create a rich, descriptive prompt that outlines the scenes, style, and feeling of a short-form video. The prompt should be a single, concise paragraph.

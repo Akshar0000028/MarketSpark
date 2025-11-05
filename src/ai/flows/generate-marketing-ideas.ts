@@ -9,6 +9,7 @@
  */
 
 import {ai} from '@/ai/genkit';
+import {googleAI} from '@genkit-ai/google-genai';
 import {z} from 'genkit';
 
 const GenerateMarketingIdeasInputSchema = z.object({
@@ -31,6 +32,7 @@ const prompt = ai.definePrompt({
   name: 'generateMarketingIdeasPrompt',
   input: {schema: GenerateMarketingIdeasInputSchema},
   output: {schema: GenerateMarketingIdeasOutputSchema},
+  model: googleAI.model('gemini-2.5-pro'),
   prompt: `You are a marketing expert. Generate a list of marketing ideas based on the following business details:
 
 Industry: {{{industry}}}
