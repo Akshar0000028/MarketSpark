@@ -4,3 +4,4 @@ config();
 
 import './flows/generate-marketing-ideas';
 import './flows/generate-caption';
+import './flows/generate-campaign-plan';

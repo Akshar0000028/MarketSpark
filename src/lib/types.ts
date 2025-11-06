@@ -9,3 +9,14 @@ export type MarketingIdea = {
   description: string;
   hashtags: string[];
 };
+
+export type DailyPlan = {
+  day: number;
+  postIdea: string;
+  formatType: 'Text' | 'Image' | 'Video' | 'Reel';
+  engagementGoal: string;
+};
+
+export type CampaignPlan = {
+  days: DailyPlan[];
+};

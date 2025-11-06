@@ -6,6 +6,7 @@ import { Step2IdeaSelection } from './steps/step2-idea-selection';
 import { Step3CaptionGenerator } from './steps/step3-caption-generator';
 import { useAppContext } from '@/context/app-provider';
 import { Separator } from '@/components/ui/separator';
+import { Step4CampaignPlan } from './steps/step4-campaign-plan';
 
 export function MainPage() {
   const { currentStep } = useAppContext();
@@ -25,6 +26,7 @@ export function MainPage() {
           {currentStep === 'details' && <Step1BusinessDetails />}
           {currentStep === 'ideas' && <Step2IdeaSelection />}
           {currentStep === 'caption' && <Step3CaptionGenerator />}
+          {currentStep === 'campaign' && <Step4CampaignPlan />}
         </div>
       </div>
     </main>
