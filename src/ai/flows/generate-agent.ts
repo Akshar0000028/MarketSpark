@@ -36,7 +36,7 @@ const generateAgentPrompt = ai.definePrompt({
   name: 'generateAgentPrompt',
   input: { schema: GenerateAgentInputSchema },
   output: { schema: GenerateAgentOutputSchema },
-  model: googleAI.model('gemini-2.5-pro'),
+  model: googleAI.model('gemini-1.5-flash'),
   prompt: `You are an expert AI agent builder. 
 Given a marketing idea, generate a structured AI Agent configuration JSON.
 
