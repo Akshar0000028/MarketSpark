@@ -29,6 +29,7 @@ export type AdCopy = {
 };
 
 export type AIAgent = {
+    id: string;
     agent_name: string;
     agent_description: string;
     agent_personality: string;

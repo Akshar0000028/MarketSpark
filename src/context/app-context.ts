@@ -24,6 +24,8 @@ export interface AppContextType {
   setAdCopy: (adCopy: AdCopy | null) => void;
   generatedAgent: AIAgent | null;
   setGeneratedAgent: (agent: AIAgent | null) => void;
+  agents: AIAgent[];
+  addAgent: (agent: AIAgent) => void;
 }
 
 export const AppContext = createContext<AppContextType | undefined>(undefined);

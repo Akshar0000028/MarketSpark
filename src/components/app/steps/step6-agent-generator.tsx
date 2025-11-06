@@ -16,11 +16,14 @@ import { useToast } from '@/hooks/use-toast';
 import { AIAgent } from '@/lib/types';
 import { ArrowLeft, Loader2, Bot, MessageSquare, Edit, Trash2, BadgeCheck, Lightbulb, Wrench, ListChecks } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 export function Step6AgentGenerator() {
-  const { selectedIdea, setCurrentStep, generatedAgent, setGeneratedAgent } = useAppContext();
+  const { selectedIdea, setCurrentStep, generatedAgent, setGeneratedAgent, addAgent } = useAppContext();
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
+  const router = useRouter();
+
 
   useEffect(() => {
     if (selectedIdea && !generatedAgent) {
@@ -46,7 +49,10 @@ export function Step6AgentGenerator() {
     setGeneratedAgent(null);
     try {
       const result = await generateAgent(selectedIdea);
-      setGeneratedAgent(result);
+      // Add a temporary ID for routing
+      const newAgent = { ...result, id: Date.now().toString() };
+      setGeneratedAgent(newAgent);
+      addAgent(newAgent); // Save to context
     } catch (error) {
       console.error(error);
       toast({
@@ -57,6 +63,12 @@ export function Step6AgentGenerator() {
       });
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleChat = () => {
+    if (generatedAgent) {
+      router.push(`/agent/${generatedAgent.id}`);
     }
   };
 
@@ -133,7 +145,7 @@ export function Step6AgentGenerator() {
 
               </CardContent>
               <CardFooter className="flex justify-end gap-2">
-                  <Button variant="outline" disabled>
+                  <Button variant="outline" onClick={handleChat}>
                       <MessageSquare className="mr-2"/>
                       Chat with Agent
                   </Button>
