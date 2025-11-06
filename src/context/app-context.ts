@@ -1,7 +1,12 @@
-import { BusinessDetails, MarketingIdea, CampaignPlan } from '@/lib/types';
+import {
+  BusinessDetails,
+  MarketingIdea,
+  CampaignPlan,
+  AdCopy,
+} from '@/lib/types';
 import { createContext } from 'react';
 
-export type AppStep = 'details' | 'ideas' | 'caption' | 'campaign';
+export type AppStep = 'details' | 'ideas' | 'caption' | 'campaign' | 'ad-copy';
 
 export interface AppContextType {
   currentStep: AppStep;
@@ -14,6 +19,8 @@ export interface AppContextType {
   setSelectedIdea: (idea: MarketingIdea) => void;
   campaignPlan: CampaignPlan | null;
   setCampaignPlan: (plan: CampaignPlan | null) => void;
+  adCopy: AdCopy | null;
+  setAdCopy: (adCopy: AdCopy | null) => void;
 }
 
 export const AppContext = createContext<AppContextType | undefined>(undefined);

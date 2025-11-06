@@ -2,7 +2,12 @@
 
 import React, { useState, ReactNode } from 'react';
 import { AppContext, AppStep } from './app-context';
-import { BusinessDetails, MarketingIdea, CampaignPlan } from '@/lib/types';
+import {
+  BusinessDetails,
+  MarketingIdea,
+  CampaignPlan,
+  AdCopy,
+} from '@/lib/types';
 
 export const AppProvider = ({ children }: { children: ReactNode }) => {
   const [currentStep, setCurrentStep] = useState<AppStep>('details');
@@ -11,6 +16,7 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   const [marketingIdeas, setMarketingIdeas] = useState<MarketingIdea[]>([]);
   const [selectedIdea, setSelectedIdea] = useState<MarketingIdea | null>(null);
   const [campaignPlan, setCampaignPlan] = useState<CampaignPlan | null>(null);
+  const [adCopy, setAdCopy] = useState<AdCopy | null>(null);
 
   const value = {
     currentStep,
@@ -23,6 +29,8 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     setSelectedIdea,
     campaignPlan,
     setCampaignPlan,
+    adCopy,
+    setAdCopy,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

@@ -20,3 +20,10 @@ export type DailyPlan = {
 export type CampaignPlan = {
   days: DailyPlan[];
 };
+
+export type AdCopy = {
+  adHeadline: string;
+  adCopy: string;
+  emailSubject: string;
+  emailBody: string;
+};

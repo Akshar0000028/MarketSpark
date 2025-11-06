@@ -10,12 +10,12 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useAppContext } from '@/context/app-provider';
 import { MarketingIdea } from '@/lib/types';
-import { ArrowLeft, Calendar, FileText, Wand } from 'lucide-react';
+import { ArrowLeft, Calendar, FileText, Wand, Edit } from 'lucide-react';
 
 export function Step2IdeaSelection() {
   const { marketingIdeas, setSelectedIdea, setCurrentStep } = useAppContext();
 
-  const handleSelectIdea = (idea: MarketingIdea, step: 'caption' | 'campaign') => {
+  const handleSelectIdea = (idea: MarketingIdea, step: 'caption' | 'campaign' | 'ad-copy') => {
     setSelectedIdea(idea);
     setCurrentStep(step);
   };
@@ -48,7 +48,7 @@ export function Step2IdeaSelection() {
                   </Badge>
                 ))}
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <Button onClick={() => handleSelectIdea(idea, 'caption')}>
                   <Wand className="mr-2" />
                   Generate Caption
@@ -59,6 +59,13 @@ export function Step2IdeaSelection() {
                 >
                   <Calendar className="mr-2" />
                   Create Campaign Plan
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => handleSelectIdea(idea, 'ad-copy')}
+                >
+                  <Edit className="mr-2" />
+                  Generate Ad Copy
                 </Button>
               </div>
             </AccordionContent>
