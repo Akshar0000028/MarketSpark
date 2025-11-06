@@ -10,12 +10,12 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useAppContext } from '@/context/app-provider';
 import { MarketingIdea } from '@/lib/types';
-import { ArrowLeft, Calendar, FileText, Wand, Edit } from 'lucide-react';
+import { ArrowLeft, Calendar, FileText, Wand, Edit, Bot } from 'lucide-react';
 
 export function Step2IdeaSelection() {
   const { marketingIdeas, setSelectedIdea, setCurrentStep } = useAppContext();
 
-  const handleSelectIdea = (idea: MarketingIdea, step: 'caption' | 'campaign' | 'ad-copy') => {
+  const handleSelectIdea = (idea: MarketingIdea, step: 'caption' | 'campaign' | 'ad-copy' | 'agent') => {
     setSelectedIdea(idea);
     setCurrentStep(step);
   };
@@ -66,6 +66,13 @@ export function Step2IdeaSelection() {
                 >
                   <Edit className="mr-2" />
                   Generate Ad Copy
+                </Button>
+                 <Button
+                  variant="outline"
+                  onClick={() => handleSelectIdea(idea, 'agent')}
+                >
+                  <Bot className="mr-2" />
+                  Create AI Agent
                 </Button>
               </div>
             </AccordionContent>

@@ -3,10 +3,11 @@ import {
   MarketingIdea,
   CampaignPlan,
   AdCopy,
+  AIAgent,
 } from '@/lib/types';
 import { createContext } from 'react';
 
-export type AppStep = 'details' | 'ideas' | 'caption' | 'campaign' | 'ad-copy';
+export type AppStep = 'details' | 'ideas' | 'caption' | 'campaign' | 'ad-copy' | 'agent';
 
 export interface AppContextType {
   currentStep: AppStep;
@@ -21,6 +22,8 @@ export interface AppContextType {
   setCampaignPlan: (plan: CampaignPlan | null) => void;
   adCopy: AdCopy | null;
   setAdCopy: (adCopy: AdCopy | null) => void;
+  generatedAgent: AIAgent | null;
+  setGeneratedAgent: (agent: AIAgent | null) => void;
 }
 
 export const AppContext = createContext<AppContextType | undefined>(undefined);

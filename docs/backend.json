@@ -126,55 +126,65 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "VideoContent",
       "type": "object",
-      "description": "Represents the generated video content.",
+      "description": "Represents the generated video content. This entity is no longer in use.",
       "properties": {
         "id": {
           "type": "string",
           "description": "Unique identifier for the video content."
-        },
-        "workspaceId": {
+        }
+      },
+      "required": ["id"]
+    },
+     "AIAgent": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AIAgent",
+      "type": "object",
+      "description": "Represents a user-created AI agent.",
+      "properties": {
+        "id": {
           "type": "string",
-          "description": "Reference to UserWorkspace. (Relationship: UserWorkspace 1:N VideoContent)"
+          "description": "Unique identifier for the AI agent."
         },
-        "ideaId": {
+        "userId": {
           "type": "string",
-          "description": "Reference to MarketingIdea. (Relationship: MarketingIdea 1:1 VideoContent)"
+          "description": "The ID of the user who owns the agent."
         },
-        "videoUrl": {
-          "type": "string",
-          "description": "URL to the generated video content."
+        "agent_name": {
+          "type": "string"
         },
-        "textOverlay": {
-          "type": "string",
-          "description": "Text overlay on the video."
+        "agent_description": {
+          "type": "string"
         },
-        "visualFilters": {
-          "type": "string",
-          "description": "Visual filters applied to the video."
+        "agent_personality": {
+          "type": "string"
         },
-        "transitions": {
-          "type": "string",
-          "description": "Transitions used in the video."
+        "main_goal": {
+          "type": "string"
         },
-        "backgroundMusic": {
-          "type": "string",
-          "description": "Background music used in the video."
+        "core_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
-        "createdAt": {
-          "type": "string",
-          "description": "Timestamp indicating when the video was created.",
-          "format": "date-time"
+        "example_prompts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
-        "updatedAt": {
-          "type": "string",
-          "description": "Timestamp indicating when the video was last updated.",
-          "format": "date-time"
+        "suggested_tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "required": [
         "id",
-        "workspaceId",
-        "videoUrl"
+        "userId",
+        "agent_name",
+        "agent_description"
       ]
     }
   },
@@ -255,30 +265,26 @@
         }
       },
       {
-        "path": "/users/{userId}/workspaces/{workspaceId}/videoContent/{videoContentId}",
+        "path": "/users/{userId}/agents/{agentId}",
         "definition": {
-          "entityName": "VideoContent",
+          "entityName": "AIAgent",
           "schema": {
-            "$ref": "#/backend/entities/VideoContent"
+            "$ref": "#/backend/entities/AIAgent"
           },
-          "description": "Stores video content for a user workspace. Includes denormalized 'userId' and 'workspaceId' for authorization independence.",
+          "description": "Stores AI agents created by users. Uses path-based ownership for security.",
           "params": [
             {
               "name": "userId",
               "description": "The ID of the user."
             },
             {
-              "name": "workspaceId",
-              "description": "The ID of the user workspace."
-            },
-            {
-              "name": "videoContentId",
-              "description": "The ID of the video content."
+              "name": "agentId",
+              "description": "The ID of the AI agent."
             }
           ]
         }
       }
     ],
-    "reasoning": "The Firestore data structure is designed to ensure security, scalability, and ease of debugging, following the principles of Authorization Independence, Clarity of Intent, DBAC, and QAPs. It uses Structural Segregation to ensure all documents in a collection share the same security requirements, and Access Modeling with path-based ownership and membership maps. Authorization Independence is achieved via denormalization of the `userId` into subcollections. Path-based ownership (`/users/{userId}/workspaces/{workspaceId}`) is used for private user data. This provides clear ownership and simplifies security rules. The structure allows listing workspaces for a given user securely and efficiently by querying the `/users/{userId}/workspaces` collection. Marketing Ideas and Video Content are stored as subcollections of workspaces to establish a clear hierarchy. The `workspaceId` is denormalized into the `marketingIdeas` and `videoContent` collections to ensure that rules do not have to rely on `get()` calls to the parent, allowing for authorization independence and atomic operations."
+    "reasoning": "The Firestore data structure is designed to ensure security, scalability, and ease of debugging, following the principles of Authorization Independence, Clarity of Intent, DBAC, and QAPs. It uses Structural Segregation to ensure all documents in a collection share the same security requirements, and Access Modeling with path-based ownership and membership maps. Authorization Independence is achieved via denormalization of the `userId` into subcollections. Path-based ownership (`/users/{userId}/...`) is used for private user data like workspaces and agents. This provides clear ownership and simplifies security rules. The structure allows listing workspaces or agents for a given user securely and efficiently. Marketing Ideas are stored as subcollections of workspaces to establish a clear hierarchy."
   }
 }

@@ -1,13 +1,14 @@
 /**
  * @file Firebase Security Rules for Firestore.
- * @description This ruleset enforces a strict user-ownership model for data stored within user workspaces.
+ * @description This ruleset enforces a strict user-ownership model for data stored within user workspaces and for AI agents.
  *
  * Core Philosophy:
- *  This ruleset enforces a strict user-ownership model. All data is nested under a user's ID and workspace ID. Only the authenticated user matching the path can read or write data.
+ *  This ruleset enforces a strict user-ownership model. All data is nested under a user's ID. Only the authenticated user matching the path can read or write their own data.
  *
  * Data Structure:
- *  All data is nested under /users/{userId}/workspaces/{workspaceId}/...
- *  - User workspaces and their associated data (business details, marketing ideas, video content) are stored under the user's ID.
+ *  All data is nested under /users/{userId}/...
+ *  - User workspaces and their associated data are stored under the user's ID.
+ *  - AI agents are stored directly under the user's ID.
  *  - This structure ensures that each user has complete control over their own data.
  *
  * Key Security Decisions:
@@ -16,137 +17,76 @@
  *  - Data consistency between path and document ID is enforced on creation and updates to prevent privilege escalation.
  *
  * Denormalization for Authorization:
- *  The `userId` is denormalized into subcollections to ensure that rules do not have to rely on `get()` calls to the parent, allowing for authorization independence and atomic operations.
+ *  The `userId` is denormalized into documents to ensure that rules do not have to rely on `get()` calls to other documents, allowing for authorization independence and atomic operations.
  *
  * Access Control Patterns:
- *  The ruleset uses Path-based ownership (`/users/{userId}/workspaces/{workspaceId}`) for private user data. This provides clear ownership and simplifies security rules.
+ *  The ruleset uses Path-based ownership (`/users/{userId}/...`) for all private user data. This provides clear ownership and simplifies security rules.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Helper function to check if the user is signed in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if the requested user id matches the authenticated user id.
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Helper function to check if the requested user id matches the authenticated user id and resource exists.
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
     /**
      * @description Rule for user workspaces. Only the owner can read and write.
      * @path /users/{userId}/workspaces/{workspaceId}
-     * @allow (create) User A creates a workspace under /users/A/workspaces/123 when authenticated as user A.
-     * @allow (get, list, update, delete) User A reads/writes workspace /users/A/workspaces/123 when authenticated as user A.
-     * @deny (create, get, list, update, delete) User B attempts to read/write workspace /users/A/workspaces/123 when authenticated as user B.
-     * @principle Enforces document ownership for all operations.
      */
     match /users/{userId}/workspaces/{workspaceId} {
-      // Helper function to check if the user is signed in
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      // Helper function to check if the requested user id matches the authenticated user id.
-      function isOwner(userId) {
-        return isSignedIn() && request.auth.uid == userId;
-      }
-
-      // Helper function to check if the requested user id matches the authenticated user id and resource exists.
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
       allow get: if isOwner(userId);
       allow list: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.userId == userId;
       allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
       allow delete: if isExistingOwner(userId);
+
+        /**
+        * @description Rule for business details. Only the owner can read and write.
+        * @path /users/{userId}/workspaces/{workspaceId}/businessDetails/{businessDetailsId}
+        */
+        match /businessDetails/{businessDetailsId} {
+            allow get: if isOwner(userId);
+            allow list: if isOwner(userId);
+            allow create: if isOwner(userId);
+            allow update: if isExistingOwner(userId);
+            allow delete: if isExistingOwner(userId);
+        }
+
+        /**
+        * @description Rule for marketing ideas. Only the owner can read and write.
+        * @path /users/{userId}/workspaces/{workspaceId}/marketingIdeas/{marketingIdeaId}
+        */
+        match /marketingIdeas/{marketingIdeaId} {
+            allow get: if isOwner(userId);
+            allow list: if isOwner(userId);
+            allow create: if isOwner(userId);
+            allow update: if isExistingOwner(userId);
+            allow delete: if isExistingOwner(userId);
+        }
     }
 
     /**
-     * @description Rule for business details. Only the owner can read and write.
-     * @path /users/{userId}/workspaces/{workspaceId}/businessDetails/{businessDetailsId}
-     * @allow (create) User A creates business details under /users/A/workspaces/123/businessDetails/456 when authenticated as user A.
-     * @allow (get, list, update, delete) User A reads/writes business details /users/A/workspaces/123/businessDetails/456 when authenticated as user A.
-     * @deny (create, get, list, update, delete) User B attempts to read/write business details /users/A/workspaces/123/businessDetails/456 when authenticated as user B.
-     * @principle Enforces document ownership for all operations.
+     * @description Rule for AI agents. Only the owner can read and write.
+     * @path /users/{userId}/agents/{agentId}
      */
-    match /users/{userId}/workspaces/{workspaceId}/businessDetails/{businessDetailsId} {
-       // Helper function to check if the user is signed in
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      // Helper function to check if the requested user id matches the authenticated user id.
-      function isOwner(userId) {
-        return isSignedIn() && request.auth.uid == userId;
-      }
-
-      // Helper function to check if the requested user id matches the authenticated user id and resource exists.
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId);
-      allow update: if isExistingOwner(userId);
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description Rule for marketing ideas. Only the owner can read and write.
-     * @path /users/{userId}/workspaces/{workspaceId}/marketingIdeas/{marketingIdeaId}
-     * @allow (create) User A creates a marketing idea under /users/A/workspaces/123/marketingIdeas/456 when authenticated as user A.
-     * @allow (get, list, update, delete) User A reads/writes a marketing idea /users/A/workspaces/123/marketingIdeas/456 when authenticated as user A.
-     * @deny (create, get, list, update, delete) User B attempts to read/write a marketing idea /users/A/workspaces/123/marketingIdeas/456 when authenticated as user B.
-     * @principle Enforces document ownership for all operations.
-     */
-    match /users/{userId}/workspaces/{workspaceId}/marketingIdeas/{marketingIdeaId} {
-      // Helper function to check if the user is signed in
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      // Helper function to check if the requested user id matches the authenticated user id.
-      function isOwner(userId) {
-        return isSignedIn() && request.auth.uid == userId;
-      }
-
-      // Helper function to check if the requested user id matches the authenticated user id and resource exists.
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId);
-      allow update: if isExistingOwner(userId);
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description Rule for video content. Only the owner can read and write.
-     * @path /users/{userId}/workspaces/{workspaceId}/videoContent/{videoContentId}
-     * @allow (create) User A creates video content under /users/A/workspaces/123/videoContent/456 when authenticated as user A.
-     * @allow (get, list, update, delete) User A reads/writes video content /users/A/workspaces/123/videoContent/456 when authenticated as user A.
-     * @deny (create, get, list, update, delete) User B attempts to read/write video content /users/A/workspaces/123/videoContent/456 when authenticated as user B.
-     * @principle Enforces document ownership for all operations.
-     */
-    match /users/{userId}/workspaces/{workspaceId}/videoContent/{videoContentId} {
-      // Helper function to check if the user is signed in
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      // Helper function to check if the requested user id matches the authenticated user id.
-      function isOwner(userId) {
-        return isSignedIn() && request.auth.uid == userId;
-      }
-
-      // Helper function to check if the requested user id matches the authenticated user id and resource exists.
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId);
-      allow update: if isExistingOwner(userId);
-      allow delete: if isExistingOwner(userId);
-    }
+     match /users/{userId}/agents/{agentId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && request.resource.data.userId == userId;
+        allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+        allow delete: if isExistingOwner(userId);
+     }
   }
 }

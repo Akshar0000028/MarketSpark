@@ -8,6 +8,7 @@ import { useAppContext } from '@/context/app-provider';
 import { Separator } from '@/components/ui/separator';
 import { Step4CampaignPlan } from './steps/step4-campaign-plan';
 import { Step5AdCopyGenerator } from './steps/step5-ad-copy-generator';
+import { Step6AgentGenerator } from './steps/step6-agent-generator';
 
 export function MainPage() {
   const { currentStep } = useAppContext();
@@ -29,6 +30,7 @@ export function MainPage() {
           {currentStep === 'caption' && <Step3CaptionGenerator />}
           {currentStep === 'campaign' && <Step4CampaignPlan />}
           {currentStep === 'ad-copy' && <Step5AdCopyGenerator />}
+          {currentStep === 'agent' && <Step6AgentGenerator />}
         </div>
       </div>
     </main>
