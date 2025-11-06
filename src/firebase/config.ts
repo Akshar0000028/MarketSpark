@@ -1,5 +1,5 @@
 export const firebaseConfig = {
-  apiKey: "AIzaSyBLk2uzdJsv-vXxa9TArFPUZXcMhdluIX8",
+  apiKey: "AIzaSyBSsUCnzC2RGKwaPkomTfn7sYr9rP1VmME",
   authDomain: "studio-1972542541-24369.firebaseapp.com",
   projectId: "studio-1972542541-24369",
   storageBucket: "studio-1972542541-24369.appspot.com",

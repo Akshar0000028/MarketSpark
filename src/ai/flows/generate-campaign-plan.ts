@@ -41,7 +41,7 @@ const generateCampaignPlanPrompt = ai.definePrompt({
   name: 'generateCampaignPlanPrompt',
   input: { schema: GenerateCampaignPlanInputSchema },
   output: { schema: GenerateCampaignPlanOutputSchema },
-  model: googleAI.model('gemini-1.5-flash-latest'),
+  model: googleAI.model('gemini-2.5-pro'),
   prompt: `You are a marketing strategist. For the marketing idea provided below, create a 7-day content calendar to execute it.
 
 Marketing Idea:

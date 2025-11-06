@@ -4,7 +4,7 @@ import {googleAI} from '@genkit-ai/google-genai';
 export const ai = genkit({
   plugins: [
     googleAI({
-      apiKey: 'AIzaSyBLk2uzdJsv-vXxa9TArFPUZXcMhdluIX8',
+      apiKey: 'AIzaSyBSsUCnzC2RGKwaPkomTfn7sYr9rP1VmME',
     }),
   ],
 });
