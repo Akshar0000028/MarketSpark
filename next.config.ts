@@ -1,3 +1,4 @@
+
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
@@ -40,6 +41,7 @@ const nextConfig: NextConfig = {
     // 5 minute timeout for video generation
     timeout: 300,
   },
+  // Triggering a redeploy to fix hosting initialization.
 };
 
 export default nextConfig;
