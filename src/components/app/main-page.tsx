@@ -13,17 +13,17 @@ export function MainPage() {
   const { currentStep } = useAppContext();
 
   return (
-    <main className="flex min-h-screen flex-col items-center p-4 sm:p-8">
-      <div className="w-full max-w-4xl">
+    <main className="flex min-h-screen flex-col items-center p-4 sm:p-8 bg-background">
+      <div className="w-full max-w-5xl">
         <header className="flex flex-col items-center justify-center py-8">
           <Logo className="text-3xl" />
           <p className="mt-2 text-center text-lg text-muted-foreground">
             Your AI-Powered Social Media Marketing Assistant
           </p>
         </header>
-        <Separator className="my-4" />
+        <Separator className="my-4 bg-border/50" />
 
-        <div className="mt-8">
+        <div className="mt-8 transition-opacity duration-500">
           {currentStep === 'details' && <Step1BusinessDetails />}
           {currentStep === 'ideas' && <Step2IdeaSelection />}
           {currentStep === 'caption' && <Step3CaptionGenerator />}

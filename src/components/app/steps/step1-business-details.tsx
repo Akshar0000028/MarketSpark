@@ -71,10 +71,10 @@ export function Step1BusinessDetails() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <Card>
+      <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle>Tell Us About Your Business</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-center text-3xl">Tell Us About Your Business</CardTitle>
+          <CardDescription className="text-center">
             Provide some details so we can generate tailored marketing ideas for
             you.
           </CardDescription>
@@ -94,9 +94,6 @@ export function Step1BusinessDetails() {
                         {...field}
                       />
                     </FormControl>
-                    <FormDescription>
-                      What industry is your business in?
-                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -113,9 +110,6 @@ export function Step1BusinessDetails() {
                         {...field}
                       />
                     </FormControl>
-                    <FormDescription>
-                      Who are you trying to reach?
-                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -129,14 +123,11 @@ export function Step1BusinessDetails() {
                     <FormControl>
                       <Input placeholder="e.g., Playful and witty" {...field} />
                     </FormControl>
-                    <FormDescription>
-                      What is your brand's personality?
-                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <Button type="submit" disabled={isLoading} className="w-full">
+              <Button type="submit" disabled={isLoading} className="w-full" size="lg">
                 {isLoading && (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 )}

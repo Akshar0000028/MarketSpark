@@ -67,39 +67,39 @@ export function Step5AdCopyGenerator() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-3xl">
       <Button
-        variant="ghost"
+        variant="outline"
         onClick={() => setCurrentStep('ideas')}
-        className="mb-4"
+        className="mb-6 group"
       >
-        <ArrowLeft className="mr-2" />
+        <ArrowLeft className="mr-2 transition-transform group-hover:-translate-x-1" />
         Back to Ideas
       </Button>
 
-      <Card>
+      <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle>AI Ad Copy & Email Generator</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-center text-3xl">AI Ad Copy & Email Generator</CardTitle>
+          <CardDescription className="text-center">
             Generate Google Ads and promotional emails for your marketing idea.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-          <div>
+          <div className="p-4 rounded-lg border border-border/30 bg-secondary/30">
             <h3 className="font-semibold text-lg">{selectedIdea.title}</h3>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground mt-1">
               {selectedIdea.description}
             </p>
           </div>
 
-          <Separator />
+          <Separator className="bg-border/30" />
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             <Label>Select Tone</Label>
             <RadioGroup
               value={tone}
               onValueChange={(value) => setTone(value as Tone)}
-              className="flex space-x-4"
+              className="flex items-center space-x-4 h-10"
             >
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="Persuasive" id="r1" />
@@ -120,6 +120,7 @@ export function Step5AdCopyGenerator() {
             onClick={handleGenerate}
             disabled={isLoading}
             className="w-full"
+            size="lg"
           >
             {isLoading ? (
               <Loader2 className="mr-2 animate-spin" />
@@ -130,8 +131,8 @@ export function Step5AdCopyGenerator() {
           </Button>
 
           {adCopy && (
-            <div className="space-y-6 pt-4">
-              <Separator />
+            <div className="space-y-6 pt-6">
+              <Separator className="bg-border/30" />
               <h3 className="font-semibold text-xl text-center">
                 Generated Content
               </h3>
@@ -139,7 +140,7 @@ export function Step5AdCopyGenerator() {
               <div className="space-y-2">
                 <Label>Google Ad Headline</Label>
                 <div className="relative">
-                  <Input readOnly value={adCopy.adHeadline} className="pr-12" />
+                  <Input readOnly value={adCopy.adHeadline} className="pr-12 bg-secondary/30" />
                   <Button
                     variant="ghost"
                     size="icon"
@@ -157,7 +158,7 @@ export function Step5AdCopyGenerator() {
                   <Textarea
                     readOnly
                     value={adCopy.adCopy}
-                    className="min-h-[100px] pr-12"
+                    className="min-h-[100px] pr-12 bg-secondary/30"
                   />
                   <Button
                     variant="ghost"
@@ -176,7 +177,7 @@ export function Step5AdCopyGenerator() {
                   <Input
                     readOnly
                     value={adCopy.emailSubject}
-                    className="pr-12"
+                    className="pr-12 bg-secondary/30"
                   />
                   <Button
                     variant="ghost"
@@ -197,7 +198,7 @@ export function Step5AdCopyGenerator() {
                   <Textarea
                     readOnly
                     value={adCopy.emailBody}
-                    className="min-h-[250px] pr-12"
+                    className="min-h-[250px] pr-12 bg-secondary/30"
                   />
                   <Button
                     variant="ghost"

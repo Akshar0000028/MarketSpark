@@ -13,8 +13,15 @@ import { Separator } from '@/components/ui/separator';
 import { useAppContext } from '@/context/app-provider';
 import { useToast } from '@/hooks/use-toast';
 import { CampaignPlan } from '@/lib/types';
-import { ArrowLeft, Calendar, Loader2, Wand, FileText, Download } from 'lucide-react';
+import { ArrowLeft, Loader2, Download, Image, Text, Video, Film } from 'lucide-react';
 import { useState, useEffect } from 'react';
+
+const formatIcons = {
+  Image: <Image className="h-5 w-5 text-muted-foreground" />,
+  Text: <Text className="h-5 w-5 text-muted-foreground" />,
+  Video: <Video className="h-5 w-5 text-muted-foreground" />,
+  Reel: <Film className="h-5 w-5 text-muted-foreground" />,
+}
 
 export function Step4CampaignPlan() {
   const { selectedIdea, setCurrentStep, campaignPlan, setCampaignPlan } = useAppContext();
@@ -60,54 +67,57 @@ export function Step4CampaignPlan() {
   };
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-4xl">
       <Button
-        variant="ghost"
+        variant="outline"
         onClick={() => setCurrentStep('ideas')}
-        className="mb-4"
+        className="mb-6 group"
       >
-        <ArrowLeft className="mr-2" />
+        <ArrowLeft className="mr-2 transition-transform group-hover:-translate-x-1" />
         Back to Ideas
       </Button>
 
-      <Card>
+      <Card className="border-border/50 bg-card/50 backdrop-blur-sm">
         <CardHeader>
-          <CardTitle>7-Day Campaign Plan</CardTitle>
-          <CardDescription>
-            A marketing plan for your idea: <span className="font-semibold">{selectedIdea.title}</span>
+          <CardTitle className="text-center text-3xl">7-Day Campaign Plan</CardTitle>
+          <CardDescription className="text-center">
+            A marketing plan for your idea: <span className="font-semibold text-primary/80">{selectedIdea.title}</span>
           </CardDescription>
         </CardHeader>
         <CardContent>
           {isLoading && (
-            <div className="flex justify-center items-center h-64">
-              <Loader2 className="mr-2 h-8 w-8 animate-spin" />
-              <p>Generating your campaign...</p>
+            <div className="flex flex-col justify-center items-center h-64">
+              <Loader2 className="mr-2 h-10 w-10 animate-spin" />
+              <p className="mt-4 text-lg text-muted-foreground">Generating your campaign...</p>
             </div>
           )}
           {campaignPlan && (
             <div className="space-y-6">
                  <div className="flex justify-end gap-2">
-                <Button variant="outline" disabled>
+                <Button variant="secondary" disabled>
                     <Download className="mr-2" />
                     Export Plan
                 </Button>
             </div>
-            <Separator/>
+            <Separator className="bg-border/30"/>
               {campaignPlan.days.map((day) => (
-                <div key={day.day} className="p-4 border rounded-lg">
-                  <h4 className="font-bold text-lg mb-2">Day {day.day}</h4>
+                <div key={day.day} className="p-4 border border-border/30 rounded-lg bg-secondary/30 transition-all hover:border-border/60">
+                  <h4 className="font-bold text-lg mb-3">Day {day.day}</h4>
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                    <div>
+                    <div className="md:col-span-2">
                       <p className="font-semibold text-muted-foreground">Post Idea</p>
-                      <p>{day.postIdea}</p>
+                      <p className="mt-1">{day.postIdea}</p>
                     </div>
                     <div>
                       <p className="font-semibold text-muted-foreground">Format</p>
-                      <p>{day.formatType}</p>
+                      <div className="flex items-center gap-2 mt-1">
+                        {formatIcons[day.formatType]}
+                        <p>{day.formatType}</p>
+                      </div>
                     </div>
-                    <div>
+                    <div className="md:col-span-3">
                       <p className="font-semibold text-muted-foreground">Engagement Goal</p>
-                      <p>{day.engagementGoal}</p>
+                      <p className="mt-1">{day.engagementGoal}</p>
                     </div>
                   </div>
                 </div>
