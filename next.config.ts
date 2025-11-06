@@ -33,15 +33,9 @@ const nextConfig: NextConfig = {
   },
   serverActions: {
     bodySizeLimit: '4.5mb',
-    serverActions: true,
-    allowedOrigins: [
-      'https://*.google.com',
-      'https://*.firebase.google.com',
-    ],
     // 5 minute timeout for video generation
     timeout: 300,
   },
-  // Triggering a redeploy to fix hosting initialization.
 };
 
 export default nextConfig;
