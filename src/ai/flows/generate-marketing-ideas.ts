@@ -34,7 +34,7 @@ const generateMarketingIdeasPrompt = ai.definePrompt({
   name: 'generateMarketingIdeasPrompt',
   input: { schema: GenerateMarketingIdeasInputSchema },
   output: { schema: GenerateMarketingIdeasOutputSchema },
-  model: googleAI.model('gemini-2.5-pro'),
+  model: googleAI.model('gemini-2.5-flash'),
   prompt: `You are a marketing expert. Generate 5 creative marketing ideas for a business with the following details:
 Industry: {{{industry}}}
 Target Audience: {{{targetAudience}}}

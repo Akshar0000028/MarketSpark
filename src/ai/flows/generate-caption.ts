@@ -34,7 +34,7 @@ const generateCaptionPrompt = ai.definePrompt({
   name: 'generateCaptionPrompt',
   input: { schema: GenerateCaptionInputSchema },
   output: { schema: GenerateCaptionOutputSchema },
-  model: googleAI.model('gemini-2.5-pro'),
+  model: googleAI.model('gemini-2.5-flash'),
   prompt: `You are a social media expert. Generate a {{platform}} caption for the following marketing idea:
 
 Title: {{{idea.title}}}

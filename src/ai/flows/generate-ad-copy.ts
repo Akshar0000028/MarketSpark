@@ -35,7 +35,7 @@ const generateAdCopyPrompt = ai.definePrompt({
   name: 'generateAdCopyPrompt',
   input: { schema: GenerateAdCopyInputSchema },
   output: { schema: GenerateAdCopyOutputSchema },
-  model: googleAI.model('gemini-2.5-pro'),
+  model: googleAI.model('gemini-2.5-flash'),
   prompt: `You are an expert copywriter. For the marketing idea provided, generate ad copy and a promotional email with a {{tone}} tone.
 
 Marketing Idea:
