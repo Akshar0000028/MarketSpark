@@ -56,24 +56,12 @@ const createShortVideoContentFlow = ai.defineFlow(
   if (!video || !video.media?.url) {
     throw new Error('Failed to find the generated video');
   }
-
-  // The video url is a signed GCP url, we need to fetch it and convert to a data URI
-  const fetch = (await import('node-fetch')).default;
-  const videoDownloadResponse = await fetch(
-    `${video.media!.url}&key=${process.env.GEMINI_API_KEY}`
-  );
-  if (
-    !videoDownloadResponse ||
-    videoDownloadResponse.status !== 200 ||
-    !videoDownloadResponse.body
-  ) {
-    throw new Error('Failed to fetch video');
+  
+  if (video.media.contentType !== 'video/mp4') {
+    throw new Error('Generated media is not a video/mp4');
   }
 
-  const videoBuffer = await videoDownloadResponse.arrayBuffer();
+  return { videoDataUri: video.media.url };
 
-  const base64Video = Buffer.from(videoBuffer).toString('base64');
-
-  return { videoDataUri: `data:video/mp4;base64,${base64Video}` };
   }
 );

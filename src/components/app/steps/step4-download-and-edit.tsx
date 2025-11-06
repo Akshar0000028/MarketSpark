@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/form';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Download, Loader2, Share2, Twitter, Facebook, Instagram, Wand2 } from 'lucide-react';
+import { Download, Loader2, Share2, Twitter, Facebook, Instagram, Wand2, Music } from 'lucide-react';
 
 const formSchema = z.object({
   additionalInstructions: z.string().min(2, {
@@ -24,6 +24,7 @@ const formSchema = z.object({
 type Step4Props = {
   videoUrl: string;
   refinedIdea: string;
+  musicSuggestion: string;
   onRegenerate: (data: { additionalInstructions: string }) => void;
   onStartOver: () => void;
   isLoading: boolean;
@@ -32,6 +33,7 @@ type Step4Props = {
 export function Step4DownloadAndEdit({
   videoUrl,
   refinedIdea,
+  musicSuggestion,
   onRegenerate,
   onStartOver,
   isLoading,
@@ -134,6 +136,17 @@ export function Step4DownloadAndEdit({
               </form>
             </Form>
           </CardContent>
+        </Card>
+         <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                    <Music className="h-5 w-5 text-accent" />
+                    Music Suggestion
+                </CardTitle>
+            </CardHeader>
+            <CardContent>
+                <p className="text-sm text-muted-foreground">{musicSuggestion}</p>
+            </CardContent>
         </Card>
         <Button variant="link" onClick={onStartOver} className="w-full">
           Start Over with a New Idea

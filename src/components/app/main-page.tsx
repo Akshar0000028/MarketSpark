@@ -70,6 +70,7 @@ export function MainPage() {
   const [videoResult, setVideoResult] = useState<{
     videoDataUri: string;
     refinedIdea: string;
+    musicSuggestion: string;
   } | null>(null);
 
   const handleDetailsSubmit = async (data: GenerateMarketingIdeasInput) => {
@@ -209,6 +210,7 @@ export function MainPage() {
           <Step4DownloadAndEdit
             videoUrl={videoResult!.videoDataUri}
             refinedIdea={videoResult!.refinedIdea}
+            musicSuggestion={videoResult!.musicSuggestion}
             onRegenerate={handleRegenerate}
             onStartOver={reset}
             isLoading={isLoading}

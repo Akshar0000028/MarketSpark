@@ -3,6 +3,7 @@
 import { generateMarketingIdeas } from '@/ai/flows/generate-marketing-ideas';
 import { refineMarketingIdea } from '@/ai/flows/refine-marketing-idea';
 import { createShortVideoContent } from '@/ai/flows/create-short-video-content';
+import { suggestBackgroundMusic } from '@/ai/flows/suggest-background-music';
 import type {
   GenerateMarketingIdeasInput,
   RefineMarketingIdeaInput,
@@ -42,9 +43,14 @@ export async function refineAndCreateVideoAction(
   const refinedResult = await refineMarketingIdea(validation.data);
   const refinedIdea = refinedResult.refinedIdea;
 
-  const videoResult = await createShortVideoContent({
-    videoPrompt: refinedIdea,
-  });
+  const [videoResult, musicResult] = await Promise.all([
+    createShortVideoContent({
+      videoPrompt: refinedIdea,
+    }),
+    suggestBackgroundMusic({
+      videoPrompt: refinedIdea,
+    }),
+  ]);
 
-  return { ...videoResult, refinedIdea };
+  return { ...videoResult, refinedIdea, ...musicResult };
 }
