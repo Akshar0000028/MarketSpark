@@ -6,10 +6,10 @@ import { BusinessDetails, MarketingIdea } from '@/lib/types';
 
 export const AppProvider = ({ children }: { children: ReactNode }) => {
   const [currentStep, setCurrentStep] = useState<AppStep>('details');
-  const [businessDetails, setBusinessDetails] = useState<BusinessDetails | null>(
-    null
-  );
+  const [businessDetails, setBusinessDetails] =
+    useState<BusinessDetails | null>(null);
   const [marketingIdeas, setMarketingIdeas] = useState<MarketingIdea[]>([]);
+  const [selectedIdea, setSelectedIdea] = useState<MarketingIdea | null>(null);
 
   const value = {
     currentStep,
@@ -18,6 +18,8 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     setBusinessDetails,
     marketingIdeas,
     setMarketingIdeas,
+    selectedIdea,
+    setSelectedIdea,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

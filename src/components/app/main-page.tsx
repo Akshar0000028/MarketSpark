@@ -3,6 +3,7 @@
 import { Logo } from '@/components/logo';
 import { Step1BusinessDetails } from './steps/step1-business-details';
 import { Step2IdeaSelection } from './steps/step2-idea-selection';
+import { Step3CaptionGenerator } from './steps/step3-caption-generator';
 import { useAppContext } from '@/context/app-provider';
 import { Separator } from '@/components/ui/separator';
 
@@ -23,6 +24,7 @@ export function MainPage() {
         <div className="mt-8">
           {currentStep === 'details' && <Step1BusinessDetails />}
           {currentStep === 'ideas' && <Step2IdeaSelection />}
+          {currentStep === 'caption' && <Step3CaptionGenerator />}
         </div>
       </div>
     </main>

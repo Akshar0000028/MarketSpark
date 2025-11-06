@@ -9,10 +9,16 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useAppContext } from '@/context/app-provider';
-import { ArrowLeft } from 'lucide-react';
+import { MarketingIdea } from '@/lib/types';
+import { ArrowLeft, Wand } from 'lucide-react';
 
 export function Step2IdeaSelection() {
-  const { marketingIdeas, setCurrentStep } = useAppContext();
+  const { marketingIdeas, setSelectedIdea, setCurrentStep } = useAppContext();
+
+  const handleGenerateContent = (idea: MarketingIdea) => {
+    setSelectedIdea(idea);
+    setCurrentStep('caption');
+  };
 
   return (
     <div>
@@ -35,13 +41,17 @@ export function Step2IdeaSelection() {
             </AccordionTrigger>
             <AccordionContent>
               <p className="mb-4 text-muted-foreground">{idea.description}</p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 mb-4">
                 {idea.hashtags.map((tag) => (
                   <Badge key={tag} variant="secondary">
                     {tag}
                   </Badge>
                 ))}
               </div>
+              <Button onClick={() => handleGenerateContent(idea)}>
+                <Wand className="mr-2" />
+                Generate Content
+              </Button>
             </AccordionContent>
           </AccordionItem>
         ))}

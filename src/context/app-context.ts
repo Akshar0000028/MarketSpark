@@ -1,7 +1,7 @@
 import { BusinessDetails, MarketingIdea } from '@/lib/types';
 import { createContext } from 'react';
 
-export type AppStep = 'details' | 'ideas';
+export type AppStep = 'details' | 'ideas' | 'caption';
 
 export interface AppContextType {
   currentStep: AppStep;
@@ -10,6 +10,8 @@ export interface AppContextType {
   setBusinessDetails: (details: BusinessDetails) => void;
   marketingIdeas: MarketingIdea[];
   setMarketingIdeas: (ideas: MarketingIdea[]) => void;
+  selectedIdea: MarketingIdea | null;
+  setSelectedIdea: (idea: MarketingIdea) => void;
 }
 
 export const AppContext = createContext<AppContextType | undefined>(undefined);
