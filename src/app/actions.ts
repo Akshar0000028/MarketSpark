@@ -1,12 +1,16 @@
 'use server';
 
 import { generateMarketingIdeas } from '@/ai/flows/generate-marketing-ideas';
-import { refineMarketingIdea } from '@/ai/flows/refine-marketing-idea';
-import { createShortVideoContent } from '@/ai/flows/create-short-video-content';
-import { suggestBackgroundMusic } from '@/ai/flows/suggest-background-music';
+import { generateCaption } from '@/ai/flows/generate-caption';
+import { generateCampaignPlan } from '@/ai/flows/generate-campaign-plan';
+import { generateAdCopy } from '@/ai/flows/generate-ad-copy';
+
+
 import type {
   GenerateMarketingIdeasInput,
-  RefineMarketingIdeaInput,
+  GenerateCaptionInput,
+  GenerateCampaignPlanInput,
+  GenerateAdCopyInput,
 } from '@/lib/types';
 import { z } from 'zod';
 
@@ -25,32 +29,45 @@ export async function generateIdeasAction(input: GenerateMarketingIdeasInput) {
   return result.marketingIdeas;
 }
 
-const refineAndCreateVideoSchema = z.object({
-  marketingIdea: z.string(),
-  targetAudience: z.string(),
-  brandVoice: z.string(),
-  additionalInstructions: z.string(),
+const generateCaptionSchema = z.object({
+  marketingIdea: z.string().min(3, 'Marketing idea is required.'),
+  platform: z.string(),
+  tone: z.string(),
 });
 
-export async function refineAndCreateVideoAction(
-  input: RefineMarketingIdeaInput
-) {
-  const validation = refineAndCreateVideoSchema.safeParse(input);
+export async function generateCaptionAction(input: GenerateCaptionInput) {
+  const validation = generateCaptionSchema.safeParse(input);
   if (!validation.success) {
     throw new Error(validation.error.message);
   }
-  
-  const refinedResult = await refineMarketingIdea(validation.data);
-  const refinedIdea = refinedResult.refinedIdea;
+  const result = await generateCaption(validation.data as any);
+  return result.caption;
+}
 
-  const [videoResult, musicResult] = await Promise.all([
-    createShortVideoContent({
-      videoPrompt: refinedIdea,
-    }),
-    suggestBackgroundMusic({
-      videoPrompt: refinedIdea,
-    }),
-  ]);
 
-  return { ...videoResult, refinedIdea, ...musicResult };
+const generateCampaignPlanSchema = z.object({
+    marketingIdea: z.string().min(3, 'Marketing idea is required.'),
+});
+
+export async function generateCampaignPlanAction(input: GenerateCampaignPlanInput) {
+    const validation = generateCampaignPlanSchema.safeParse(input);
+    if (!validation.success) {
+        throw new Error(validation.error.message);
+    }
+    const result = await generateCampaignPlan(validation.data);
+    return result.campaignPlan;
+}
+
+const generateAdCopySchema = z.object({
+    marketingIdea: z.string().min(3, 'Marketing idea is required.'),
+    tone: z.string(),
+});
+
+export async function generateAdCopyAction(input: GenerateAdCopyInput) {
+    const validation = generateAdCopySchema.safeParse(input);
+    if (!validation.success) {
+        throw new Error(validation.error.message);
+    }
+    const result = await generateAdCopy(validation.data as any);
+    return result;
 }

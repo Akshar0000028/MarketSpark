@@ -3,20 +3,25 @@ import type {
   GenerateMarketingIdeasOutput,
 } from '@/ai/flows/generate-marketing-ideas';
 import type {
-  RefineMarketingIdeaInput as GenkitRefineMarketingIdeaInput,
-  RefineMarketingIdeaOutput,
-} from '@/ai/flows/refine-marketing-idea';
+  GenerateCaptionInput as GenkitGenerateCaptionInput,
+  GenerateCaptionOutput,
+} from '@/ai/flows/generate-caption';
 import type {
-  CreateShortVideoContentInput,
-  CreateShortVideoContentOutput,
-} from '@/ai/flows/create-short-video-content';
+  GenerateCampaignPlanInput as GenkitGenerateCampaignPlanInput,
+  GenerateCampaignPlanOutput,
+} from '@/ai/flows/generate-campaign-plan';
+import type {
+  GenerateAdCopyInput as GenkitGenerateAdCopyInput,
+  GenerateAdCopyOutput,
+} from '@/ai/flows/generate-ad-copy';
+
 
 // Re-exporting for easy import across the app
 export type {
   GenerateMarketingIdeasOutput,
-  RefineMarketingIdeaOutput,
-  CreateShortVideoContentInput,
-  CreateShortVideoContentOutput,
+  GenerateCaptionOutput,
+  GenerateCampaignPlanOutput,
+  GenerateAdCopyOutput,
 };
 
 // We create a more specific type for the form, as the Genkit types are broad.
@@ -26,9 +31,17 @@ export type GenerateMarketingIdeasInput = {
   brandVoice: string;
 };
 
-export type RefineMarketingIdeaInput = {
+export type GenerateCaptionInput = {
   marketingIdea: string;
-  targetAudience: string;
-  brandVoice: string;
-  additionalInstructions: string;
+  platform: 'Instagram' | 'LinkedIn' | 'Twitter (X)';
+  tone: 'Friendly' | 'Professional' | 'Fun';
+};
+
+export type GenerateCampaignPlanInput = {
+    marketingIdea: string;
+};
+
+export type GenerateAdCopyInput = {
+    marketingIdea: string;
+    tone: 'Persuasive' | 'Informative' | 'Humorous';
 };
