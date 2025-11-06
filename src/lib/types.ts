@@ -27,14 +27,3 @@ export type AdCopy = {
   emailSubject: string;
   emailBody: string;
 };
-
-export type AIAgent = {
-    id: string;
-    agent_name: string;
-    agent_description: string;
-    agent_personality: string;
-    main_goal: string;
-    core_capabilities: string[];
-    example_prompts: string[];
-    suggested_tools: string[];
-}

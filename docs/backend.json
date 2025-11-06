@@ -134,58 +134,6 @@
         }
       },
       "required": ["id"]
-    },
-     "AIAgent": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "AIAgent",
-      "type": "object",
-      "description": "Represents a user-created AI agent.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the AI agent."
-        },
-        "userId": {
-          "type": "string",
-          "description": "The ID of the user who owns the agent."
-        },
-        "agent_name": {
-          "type": "string"
-        },
-        "agent_description": {
-          "type": "string"
-        },
-        "agent_personality": {
-          "type": "string"
-        },
-        "main_goal": {
-          "type": "string"
-        },
-        "core_capabilities": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "example_prompts": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "suggested_tools": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "required": [
-        "id",
-        "userId",
-        "agent_name",
-        "agent_description"
-      ]
     }
   },
   "auth": {
@@ -260,26 +208,6 @@
             {
               "name": "marketingIdeaId",
               "description": "The ID of the marketing idea."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/agents/{agentId}",
-        "definition": {
-          "entityName": "AIAgent",
-          "schema": {
-            "$ref": "#/backend/entities/AIAgent"
-          },
-          "description": "Stores AI agents created by users. Uses path-based ownership for security.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The ID of the user."
-            },
-            {
-              "name": "agentId",
-              "description": "The ID of the AI agent."
             }
           ]
         }

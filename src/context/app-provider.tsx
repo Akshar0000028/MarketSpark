@@ -7,7 +7,6 @@ import {
   MarketingIdea,
   CampaignPlan,
   AdCopy,
-  AIAgent,
 } from '@/lib/types';
 
 export const AppProvider = ({ children }: { children: ReactNode }) => {
@@ -18,12 +17,6 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
   const [selectedIdea, setSelectedIdea] = useState<MarketingIdea | null>(null);
   const [campaignPlan, setCampaignPlan] = useState<CampaignPlan | null>(null);
   const [adCopy, setAdCopy] = useState<AdCopy | null>(null);
-  const [generatedAgent, setGeneratedAgent] = useState<AIAgent | null>(null);
-  const [agents, setAgents] = useState<AIAgent[]>([]);
-
-  const addAgent = (agent: AIAgent) => {
-    setAgents((prevAgents) => [...prevAgents, agent]);
-  };
 
   const value = {
     currentStep,
@@ -38,10 +31,6 @@ export const AppProvider = ({ children }: { children: ReactNode }) => {
     setCampaignPlan,
     adCopy,
     setAdCopy,
-    generatedAgent,
-    setGeneratedAgent,
-    agents,
-    addAgent,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
