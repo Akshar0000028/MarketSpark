@@ -1,4 +1,4 @@
 import { config } from 'dotenv';
 config();
 
-// All AI flows have been removed.
+import './flows/generate-marketing-ideas';
