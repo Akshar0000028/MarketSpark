@@ -37,22 +37,24 @@ export function MainPage() {
       <SidebarInset>
         <main className="flex-1 p-4 md:p-8 overflow-auto">
           <Tabs defaultValue="generate-ideas" className="w-full">
-            <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto">
-              <TabsTrigger value="generate-ideas">
-                <IdeaIcon className="mr-2" />
-                Generate Ideas
-              </TabsTrigger>
-              <TabsTrigger value="ai-tools">
-                <BotMessageSquare className="mr-2" />
-                AI Tools
-              </TabsTrigger>
-              <TabsTrigger value="my-projects" disabled>
-                <FolderKanban className="mr-2" />
-                My Projects
-              </TabsTrigger>
-            </TabsList>
+            <div className="flex justify-center mb-6">
+              <TabsList className="grid w-full grid-cols-3 max-w-2xl">
+                <TabsTrigger value="generate-ideas">
+                  <IdeaIcon className="mr-2" />
+                  Generate Ideas
+                </TabsTrigger>
+                <TabsTrigger value="ai-tools">
+                  <BotMessageSquare className="mr-2" />
+                  AI Tools
+                </TabsTrigger>
+                <TabsTrigger value="my-projects" disabled>
+                  <FolderKanban className="mr-2" />
+                  My Projects
+                </TabsTrigger>
+              </TabsList>
+            </div>
 
-            <TabsContent value="generate-ideas" className="pt-6">
+            <TabsContent value="generate-ideas">
               {!marketingIdeas || marketingIdeas.length === 0 ? (
                 <Step1BusinessDetails
                   onSubmit={handleDetailsSubmit}
@@ -68,11 +70,11 @@ export function MainPage() {
               )}
             </TabsContent>
             
-            <TabsContent value="ai-tools" className="pt-6">
+            <TabsContent value="ai-tools">
               <AITools />
             </TabsContent>
 
-            <TabsContent value="my-projects" className="pt-6">
+            <TabsContent value="my-projects">
                 <div className="text-center text-muted-foreground">
                     <p>This feature is coming soon!</p>
                 </div>
